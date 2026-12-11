@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, Check, Copy, ExternalLink, Tag, X } from "lucide-react";
 import type { InAppAppKey, InAppPolicy } from "@/lib/in-app-policy";
 import {
   buildAndroidIntentUrl,
@@ -9,7 +9,7 @@ import {
   type MobileOS,
 } from "@/lib/detect-in-app-browser";
 import type { PendingExternalAction } from "@/lib/in-app-overlay-store";
-import { UI_COPY } from "@/lib/config";
+import { SITE_CONFIG, UI_COPY } from "@/lib/config";
 import { copyTextToClipboard } from "@/lib/utils/clipboard";
 import { useDialogFocusTrap } from "@/hooks/use-dialog-focus-trap";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -93,101 +93,113 @@ export function InAppBrowserBanner({
   if (isStrong) {
     return (
       <div
-        className="animate-modal-overlay fixed inset-0 z-50 flex items-end justify-center bg-text/60 sm:items-center sm:p-4"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            onDismiss();
-          }
-        }}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="in-app-strong-title"
+        aria-describedby="in-app-strong-desc"
+        className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-y-auto bg-bg text-text"
       >
-        <div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="in-app-strong-title"
-          aria-describedby="in-app-strong-desc"
-          className="animate-modal-content modal-shadow relative w-full max-w-md rounded-t-2xl border border-border bg-surface p-5 sm:rounded-xl sm:p-6"
-        >
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-text">
-              <span>Menu no topo direito</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-link" aria-hidden="true" />
+        <div className="mx-auto flex w-full max-w-md items-center justify-between gap-2 px-4 pt-4 pb-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink text-accent-sage">
+              <Tag className="h-4 w-4" aria-hidden="true" />
             </span>
-
-            <button
-              type="button"
-              onClick={onDismiss}
-              aria-label={UI_COPY.inAppBanner.closeAriaLabel}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
+            <span className="truncate text-base font-semibold text-text">
+              {SITE_CONFIG.name}
+            </span>
           </div>
 
-          <h2
-            id="in-app-strong-title"
-            className="text-lg font-semibold leading-snug text-text sm:text-xl"
+          <button
+            type="button"
+            onClick={onDismiss}
+            aria-label={UI_COPY.inAppBanner.closeAriaLabel}
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
           >
-            {dialogTitle}
-          </h2>
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
 
-          <p
-            id="in-app-strong-desc"
-            className="mt-2 text-sm leading-relaxed text-text-muted"
-          >
-            {dialogDescription}
-          </p>
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-6">
+          <div className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+            <div className="mb-3 flex items-center justify-end">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-text">
+                <span>Menu no topo direito</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-link"
+                  aria-hidden="true"
+                />
+              </span>
+            </div>
 
-          <div className="mt-5 flex flex-col gap-2.5">
-            {androidIntentUrl && (
-              <div className="space-y-1.5">
-                <a
-                  href={androidIntentUrl}
-                  className={buttonClasses("primary", "md", "w-full")}
-                >
-                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{androidIntentLabel}</span>
-                </a>
-
-                {appKey === "tiktok" && (
-                  <p className="text-center text-xs text-text-muted">
-                    Se o TikTok exibir erro ao abrir direto, use o menu (⋯) no
-                    topo direito ou copie o link abaixo.
-                  </p>
-                )}
-              </div>
-            )}
-
-            <Button
-              variant="secondary"
-              size="md"
-              className="w-full"
-              onClick={handleCopyUrl}
+            <h2
+              id="in-app-strong-title"
+              className="text-lg font-semibold leading-snug text-text sm:text-xl"
             >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{UI_COPY.inAppBanner.copiedButton}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{copyButtonLabel}</span>
-                </>
+              {dialogTitle}
+            </h2>
+
+            <p
+              id="in-app-strong-desc"
+              className="mt-2 text-sm leading-relaxed text-text-muted"
+            >
+              {dialogDescription}
+            </p>
+
+            <div className="mt-5 flex flex-col gap-2.5">
+              {androidIntentUrl && (
+                <div className="space-y-1.5">
+                  <a
+                    href={androidIntentUrl}
+                    className={buttonClasses("primary", "md", "w-full")}
+                  >
+                    <ExternalLink
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{androidIntentLabel}</span>
+                  </a>
+
+                  {appKey === "tiktok" && (
+                    <p className="text-center text-xs text-text-muted">
+                      Se o TikTok exibir erro ao abrir direto, use o menu (⋯) no
+                      topo direito ou copie o link abaixo.
+                    </p>
+                  )}
+                </div>
               )}
-            </Button>
 
-            <button
-              type="button"
-              onClick={
-                pendingAction && onContinuePending
-                  ? onContinuePending
-                  : onDismiss
-              }
-              className="min-h-10 w-full cursor-pointer rounded-lg px-3 text-sm font-medium text-text-muted transition-colors hover:bg-surface-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
-            >
-              {UI_COPY.inAppBanner.continueButton}
-            </button>
+              <Button
+                variant="secondary"
+                size="md"
+                className="w-full"
+                onClick={handleCopyUrl}
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{UI_COPY.inAppBanner.copiedButton}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{copyButtonLabel}</span>
+                  </>
+                )}
+              </Button>
+
+              <button
+                type="button"
+                onClick={
+                  pendingAction && onContinuePending
+                    ? onContinuePending
+                    : onDismiss
+                }
+                className="min-h-10 w-full cursor-pointer rounded-lg px-3 text-sm font-medium text-text-muted transition-colors hover:bg-surface-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+              >
+                {UI_COPY.inAppBanner.continueButton}
+              </button>
+            </div>
           </div>
         </div>
       </div>

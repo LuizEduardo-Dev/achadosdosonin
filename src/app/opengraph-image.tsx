@@ -28,27 +28,12 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
+            gap: "18px",
+            marginTop: "auto",
+            marginBottom: "auto",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "8px 20px",
-              borderRadius: "999px",
-              border: "2px solid #A9D8B8",
-              color: "#A9D8B8",
-              fontSize: "22px",
-              fontWeight: 600,
-            }}
-          >
-            Curadoria diária
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
               fontSize: "74px",
