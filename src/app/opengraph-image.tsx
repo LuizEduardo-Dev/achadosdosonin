@@ -7,7 +7,7 @@ export const size = {
 };
 
 export const contentType = "image/png";
-export const alt = `${SITE_CONFIG.name} - ${SITE_CONFIG.tagline}`;
+export const alt = SITE_CONFIG.name;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -43,16 +43,6 @@ export default function OpenGraphImage() {
             }}
           >
             {SITE_CONFIG.name}
-          </div>
-          <div
-            style={{
-              fontSize: "32px",
-              color: "#C9BEDC",
-              maxWidth: "880px",
-              lineHeight: 1.35,
-            }}
-          >
-            {SITE_CONFIG.tagline}
           </div>
         </div>
 

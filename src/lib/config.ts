@@ -10,7 +10,6 @@ export function isValidTrafficSource(value: string): value is TrafficSource {
 export const SITE_CONFIG = {
   name: "Sonin Links",
   shortName: "Sonin Links",
-  tagline: "Ofertas e achados selecionados todos os dias",
   description:
     "Promoções, produtos e ofertas selecionadas nas maiores lojas online. Entre no grupo do WhatsApp para receber em primeira mão.",
   get url() {
