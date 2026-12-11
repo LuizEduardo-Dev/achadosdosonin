@@ -83,7 +83,7 @@ export default function GrupoOpenGraphImage() {
             fontWeight: 600,
           }}
         >
-          <span>Curadoria diária · Toque para entrar no grupo</span>
+          <span>Toque para entrar no grupo</span>
         </div>
       </div>
     ),
